@@ -1,0 +1,24 @@
+#!/bin/sh
+# Launch Discord's inner app copy directly.
+#
+# /Applications/Discord.app is only a launcher: it copies the real app into
+# ~/Library/Application Support/discord/app-<version>/ and runs it from there.
+# Started that way, macOS reports the app's PID as -1, so AeroSpace cannot
+# see or manage its windows. Opening the inner copy directly gives it a real PID.
+#
+# The version to run comes from Discord's own install-state/app.toml (`next`),
+# not the highest app-* folder, because Discord's updater may pick an older
+# version than the one installed by Homebrew.
+
+dir="$HOME/Library/Application Support/discord"
+
+version=$(sed -n 's/^next *= *"\(.*\)"/\1/p' "$dir/install-state/app.toml" 2>/dev/null)
+app="$dir/app-$version/Discord.app"
+
+if [ -z "$version" ] || [ ! -d "$app" ]; then
+  # Fallback: newest installed copy, then the launcher itself (first run).
+  app=$(ls -d "$dir"/app-*/Discord.app 2>/dev/null | sort -V | tail -1)
+  [ -d "$app" ] || app="/Applications/Discord.app"
+fi
+
+exec open "$app"
