@@ -1,0 +1,11 @@
+{
+  "name": "gopls-mason-lsp",
+  "description": "Go LSP via gopls (Mason install)",
+  "version": "1.0.0",
+  "lspServers": {
+    "gopls": {
+      "command": "{{ .chezmoi.homeDir }}/.local/share/nvim/mason/bin/gopls",
+      "extensionToLanguage": { ".go": "go" }
+    }
+  }
+}

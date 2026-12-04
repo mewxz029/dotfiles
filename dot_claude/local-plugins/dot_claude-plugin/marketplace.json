@@ -1,0 +1,20 @@
+{
+  "name": "local",
+  "owner": {
+    "name": "local"
+  },
+  "plugins": [
+    {
+      "name": "vtsls-lsp",
+      "description": "TypeScript/JavaScript LSP via vtsls (Mason install)",
+      "version": "1.0.0",
+      "source": "./plugins/vtsls-lsp"
+    },
+    {
+      "name": "gopls-mason-lsp",
+      "description": "Go LSP via gopls (Mason install)",
+      "version": "1.0.0",
+      "source": "./plugins/gopls-mason-lsp"
+    }
+  ]
+}
