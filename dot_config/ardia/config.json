@@ -1,0 +1,18 @@
+{
+  "$schema": "./config.schema.json",
+  "theme": null,
+  "settings": {
+    "tabSwitcherOrder": "inOrder",
+    "extendWebsiteColor": false,
+    "peekModifier": "alt",
+    "peekLinksToOtherSites": false,
+    "newTabLinksOpenIn": "tab",
+    "playingNowAcrossProfiles": true,
+    "showFullUrl": true,
+    "bookmarksBar": "always",
+    "appearance": "dark",
+    "pageFrame": 4,
+    "commandBarPlacement": "centred",
+    "openLinksInLittleArdia": false
+  }
+}
